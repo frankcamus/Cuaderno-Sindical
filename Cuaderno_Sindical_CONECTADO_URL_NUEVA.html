@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuaderno Sindical Digital</title>
+  <style>
+    :root{
+      --bg:#0f1117;--card:#16191f;--gold:#c8a96e;--text:#e8e0d0;--muted:#a09080;
+      --blue:#7b9fd4;--green:#4caf7d;--red:#e05c5c;--purple:#a78bfa;--orange:#fb923c;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif}
+    header{position:sticky;top:0;z-index:10;background:rgba(22,25,31,.96);border-bottom:1px solid #c8a96e44;padding:12px 14px}
+    .head{max-width:1050px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .logo{font-weight:800;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+    main{max-width:1050px;margin:auto;padding:16px 14px 80px}
+    .card{background:var(--card);border:1px solid #c8a96e22;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 12px 26px #00000024}
+    .hero{background:linear-gradient(135deg,#16191f,#10131a);border-radius:24px}
+    h1,h2,h3{color:var(--gold);margin:0 0 12px}
+    h1{font-size:24px} h2{font-size:20px} h3{font-size:16px}
+    p{line-height:1.55}
+    .muted{color:var(--muted);font-size:14px}
+    .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--gold);margin-bottom:6px}
+    input,select,textarea{width:100%;border:1px solid #c8a96e33;background:#0f1117;color:var(--text);border-radius:12px;padding:11px;font-family:inherit;font-size:15px;outline:none}
+    textarea{min-height:82px;resize:vertical}
+    button,.filebtn{border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:800;cursor:pointer;background:#ffffff10;color:var(--text);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    button.primary{background:var(--gold);color:#0f1117}
+    button.danger{border:1px solid #e05c5c55;color:#ff8c8c;background:#e05c5c14}
+    button.small{padding:7px 10px;font-size:13px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .toggles{display:flex;gap:8px;flex-wrap:wrap}
+    .toggle{border:1px solid #c8a96e33;background:#0f1117;color:var(--muted);font-weight:500}
+    .toggle.on{background:#c8a96e22;color:var(--gold);border-color:var(--gold)}
+    .toggle.blue.on{background:#7b9fd422;color:var(--blue);border-color:var(--blue)}
+    .badge{display:inline-flex;border:1px solid #c8a96e55;background:#c8a96e22;color:var(--gold);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin:2px}
+    .listitem{border-left:4px solid var(--gold);cursor:pointer}
+    .listtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+    .topic{background:#ffffff08;border:1px solid #c8a96e22;border-radius:8px;padding:4px 8px;font-size:13px;display:inline-block;margin:3px;color:#d6cbb8}
+    .hidden{display:none!important}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{border-top:3px solid var(--gold);text-align:left}
+    .statnum{font-size:34px;font-weight:900;color:var(--gold)}
+    .barbg{height:7px;background:#0f1117;border-radius:8px;overflow:hidden;margin-top:4px}
+    .bar{height:100%;background:var(--gold)}
+    .stickySave{position:sticky;bottom:0;background:rgba(15,17,23,.96);border-top:1px solid #c8a96e22;padding:10px 0;display:flex;justify-content:flex-end;gap:8px}
+    .notice{border:1px dashed #c8a96e55;border-radius:18px;padding:18px;text-align:center;color:var(--muted)}
+    input[type=file]{display:none}
+    @media(max-width:760px){
+      .row,.row2,.stats{grid-template-columns:1fr}
+      header{padding:10px}
+      main{padding:12px 10px 90px}
+      .logo{font-size:14px}
+      button,.filebtn{width:auto}
+      nav{width:100%}
+      nav button{flex:1;justify-content:center}
+      .actions button,.actions .filebtn{flex:1;justify-content:center}
+    }
+    @media print{
+      header,.filters,.actions,.stickySave,.no-print{display:none!important}
+      body{background:white;color:black}
+      .card{background:white;border:1px solid #ccc;box-shadow:none}
+      h1,h2,h3,.logo,label{color:black}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="logo">⚖ Cuaderno Sindical</div>
+    <nav>
+      <button onclick="showView('inicio')">Registros</button>
+      <button onclick="showView('estadisticas')">Estadísticas</button>
+      <button class="primary" onclick="nuevoRegistro()">+ Nueva Entrada</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicioView">
+    <div class="card hero">
+      <h1>Cuaderno Sindical Digital</h1>
+      <p class="muted">Listo para usar en computador y celular. Guarda los datos en este dispositivo. Puedes exportar a Excel CSV y crear respaldo JSON.</p>
+    </div>
+
+    <div class="card filters">
+      <div class="row">
+        <div>
+          <label>Buscar</label>
+          <input id="busqueda" placeholder="Tema, acuerdo, persona, lugar..." oninput="renderLista()" />
+        </div>
+        <div>
+          <label>Tipo de reunión</label>
+          <select id="filtroTipo" onchange="renderLista()"></select>
+        </div>
+        <div>
+          <label>Estado</label>
+          <select id="filtroEstado" onchange="renderLista()"></select>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <button onclick="exportarCSV()">Exportar Excel CSV</button>
+        <button onclick="exportarJSON()">Respaldo JSON</button>
+        <label class="filebtn">Importar respaldo <input type="file" accept="application/json" onchange="importarJSON(event)"></label>
+        <button onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+
+    <div id="lista"></div>
+  </section>
+
+  <section id="formView" class="hidden">
+    <h2 id="formTitle">Nueva Entrada</h2>
+    <div class="card">
+      <h3>Datos Generales</h3>
+      <div class="row">
+        <div><label>Fecha</label><input type="date" id="fecha"></div>
+        <div><label>Tipo de Reunión</label><select id="tipo"></select></div>
+        <div><label>Lugar / Modalidad</label><input id="lugar" list="lugaresList" placeholder="Selecciona o escribe lugar/modalidad..."><datalist id="lugaresList"></datalist></div>
+      </div>
+      <div style="margin-top:14px">
+        <label>Dirigentes Presentes</label>
+        <div id="dirigentesBox" class="toggles"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Representantes de la Empresa</h3>
+      <div id="empresaBox" class="toggles"></div>
+      <div class="row2" style="margin-top:12px">
+        <input id="repExtra" placeholder="Agregar otro nombre o cargo...">
+        <button onclick="agregarRepresentante()">Agregar representante</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="listtop">
+        <h3>Temas Tratados</h3>
+        <button onclick="agregarTema()">+ Agregar Tema</button>
+      </div>
+      <div id="temasBox"></div>
+    </div>
+
+    <div class="card">
+      <h3>Acuerdos, Desacuerdos y Pendientes</h3>
+      <label>Acuerdos alcanzados</label><textarea id="acuerdos"></textarea>
+      <label>Desacuerdos / sin resolver</label><textarea id="desacuerdos"></textarea>
+      <label>Pendientes para Abogado</label><textarea id="pendientesAbogado"></textarea>
+      <label>Pendientes para Inspección del Trabajo</label><textarea id="pendientesInspeccion"></textarea>
+      <label>Observaciones adicionales</label><textarea id="observaciones"></textarea>
+    </div>
+
+    <div class="stickySave">
+      <button onclick="showView('inicio')">Cancelar</button>
+      <button class="primary" onclick="guardarRegistro()">Guardar Registro</button>
+    </div>
+  </section>
+
+  <section id="estadisticasView" class="hidden">
+    <h2>Estadísticas</h2>
+    <div id="statsBox"></div>
+  </section>
+</main>
+
+<script>
+const TIPOS_REUNION = ["Directorio","Reunión con Empresa","Comité Bipartito","Comité Paritario","Federación Aconcagua","Confederación Constramet","CUT","Capacitación Sindical","Asamblea Sindical","Inspección del Trabajo","Otra"];
+const DIRIGENTES = ["Presidente","Secretario","Tesorero"];
+const REPRESENTANTES_EMPRESA = ["Pablo Aguirrezabala","Génesis","Yeslie","Alexandra","Alejandra","Gerente Producción","Gerente de Calidad"];
+const LUGARES_MODALIDAD = ["Oficina sindicato","Oficina Pablo","Oficina Génesis","Sala War Room","Sala Escuela Manufacturing","Hall Auditorio","Salón sindicato","Oficina sindicato 3","Inspección del Trabajo","Constramet","Gobernación","Casino"];
+const ESTADOS = ["Acuerdo","Desacuerdo","Pendiente Abogado","Pendiente Inspección","En Curso","Cerrado"];
+const STORAGE_KEY = "cuaderno_sindical_registros_final";
+let registros = [];
+let editandoId = null;
+let form = {};
+let detalleAbierto = null;
+
+function emptyForm(){
+  return {
+    fecha: new Date().toISOString().slice(0,10),
+    tipo: TIPOS_REUNION[0],
+    lugar: "",
+    dirigentesPresentes: [],
+    representantesEmpresa: [],
+    temas: [{titulo:"",descripcion:"",participantes:"",estado:ESTADOS[0]}],
+    acuerdos:"", desacuerdos:"", pendientesAbogado:"", pendientesInspeccion:"", observaciones:""
+  };
+}
+function saveLocal(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(registros)); }
+function loadLocal(){ try{ registros = JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); }catch{ registros=[]; } }
+function formatFecha(iso){ if(!iso)return ""; const [y,m,d]=iso.split("-"); return `${d}/${m}/${y}`; }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m])); }
+function colorEstado(e){ return {"Acuerdo":"#4caf7d","Desacuerdo":"#e05c5c","Pendiente Abogado":"#c8a96e","Pendiente Inspección":"#7b9fd4","En Curso":"#a78bfa","Cerrado":"#888"}[e]||"#888"; }
+function colorTipo(t){ return {"Directorio":"#c8a96e","Reunión con Empresa":"#7b9fd4","Comité Bipartito":"#4caf7d","Comité Paritario":"#c8a96e","Federación Aconcagua":"#a78bfa","Confederación Constramet":"#e05c5c","CUT":"#f59e42","Capacitación Sindical":"#38bdf8","Asamblea Sindical":"#f472b6","Inspección del Trabajo":"#fb923c","Otra":"#888"}[t]||"#888"; }
+function badge(label,color){ return `<span class="badge" style="color:${color};background:${color}22;border-color:${color}55">${esc(label)}</span>`; }
+
+function init(){
+  loadLocal();
+  fillSelect("tipo", TIPOS_REUNION);
+  fillDatalist("lugaresList", LUGARES_MODALIDAD);
+  fillSelect("filtroTipo", ["Todos",...TIPOS_REUNION], true);
+  fillSelect("filtroEstado", ["Todos",...ESTADOS], true);
+  renderLista();
+}
+function fillSelect(id, arr, firstBlank=false){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=arr.map((x,i)=> firstBlank&&i===0 ? `<option value="">${x}</option>` : `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+}
+function fillDatalist(id, arr){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=arr.map(x=>`<option value="${esc(x)}"></option>`).join("");
+}
+function showView(v){
+  ["inicioView","formView","estadisticasView"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  document.getElementById(v+"View").classList.remove("hidden");
+  if(v==="inicio") renderLista();
+  if(v==="estadisticas") renderStats();
+}
+function nuevoRegistro(){
+  editandoId=null;
+  form=emptyForm();
+  cargarForm();
+  document.getElementById("formTitle").textContent="Nueva Entrada";
+  showView("form");
+}
+function editarRegistro(id){
+  const r=registros.find(x=>x.id===id);
+  if(!r)return;
+  editandoId=id;
+  form=JSON.parse(JSON.stringify(r));
+  cargarForm();
+  document.getElementById("formTitle").textContent="Editar Registro";
+  showView("form");
+}
+function cargarForm(){
+  document.getElementById("fecha").value=form.fecha;
+  document.getElementById("tipo").value=form.tipo;
+  document.getElementById("lugar").value=form.lugar||"";
+  ["acuerdos","desacuerdos","pendientesAbogado","pendientesInspeccion","observaciones"].forEach(k=>document.getElementById(k).value=form[k]||"");
+  renderToggles();
+  renderTemas();
+}
+function renderToggles(){
+  document.getElementById("dirigentesBox").innerHTML=DIRIGENTES.map(d=>`<button class="toggle ${form.dirigentesPresentes.includes(d)?"on":""}" onclick="toggleDir('${d}')">${d}</button>`).join("");
+  const extras=form.representantesEmpresa.filter(x=>!REPRESENTANTES_EMPRESA.includes(x));
+  document.getElementById("empresaBox").innerHTML=REPRESENTANTES_EMPRESA.map(d=>`<button class="toggle blue ${form.representantesEmpresa.includes(d)?"on":""}" onclick="toggleRep('${d}')">${d}</button>`).join("") + extras.map(d=>`<button class="toggle blue on" onclick="toggleRep('${esc(d)}')">${esc(d)} ×</button>`).join("");
+}
+function toggleDir(d){ form.dirigentesPresentes=form.dirigentesPresentes.includes(d)?form.dirigentesPresentes.filter(x=>x!==d):[...form.dirigentesPresentes,d]; renderToggles(); }
+function toggleRep(d){ form.representantesEmpresa=form.representantesEmpresa.includes(d)?form.representantesEmpresa.filter(x=>x!==d):[...form.representantesEmpresa,d]; renderToggles(); }
+function agregarRepresentante(){
+  const v=document.getElementById("repExtra").value.trim();
+  if(!v)return;
+  if(!form.representantesEmpresa.includes(v)) form.representantesEmpresa.push(v);
+  document.getElementById("repExtra").value="";
+  renderToggles();
+}
+function agregarTema(){ form.temas.push({titulo:"",descripcion:"",participantes:"",estado:ESTADOS[0]}); renderTemas(); }
+function quitarTema(i){ form.temas.splice(i,1); if(!form.temas.length)agregarTema(); renderTemas(); }
+function updateTema(i,k,v){ form.temas[i][k]=v; }
+function renderTemas(){
+  document.getElementById("temasBox").innerHTML=form.temas.map((t,i)=>`
+    <div class="card" style="background:#0f1117;margin-top:10px">
+      <div class="row">
+        <div><label>Título</label><input value="${esc(t.titulo)}" oninput="updateTema(${i},'titulo',this.value)" placeholder="Ej: Jornada, movilización..."></div>
+        <div><label>Estado</label><select onchange="updateTema(${i},'estado',this.value)">${ESTADOS.map(e=>`<option ${e===t.estado?"selected":""}>${e}</option>`).join("")}</select></div>
+        <div style="display:flex;align-items:end"><button class="danger" onclick="quitarTema(${i})">Eliminar tema</button></div>
+      </div>
+      <label>Descripción / Discusión</label><textarea oninput="updateTema(${i},'descripcion',this.value)" placeholder="Detalla lo planteado...">${esc(t.descripcion)}</textarea>
+      <label>Quién participó</label><input value="${esc(t.participantes)}" oninput="updateTema(${i},'participantes',this.value)" placeholder="Ej: Presidente, Gerente...">
+    </div>`).join("");
+}
+function leerForm(){
+  form.fecha=document.getElementById("fecha").value;
+  form.tipo=document.getElementById("tipo").value;
+  form.lugar=document.getElementById("lugar").value;
+  ["acuerdos","desacuerdos","pendientesAbogado","pendientesInspeccion","observaciones"].forEach(k=>form[k]=document.getElementById(k).value);
+}
+function guardarRegistro(){
+  leerForm();
+  if(!form.fecha||!form.tipo){ alert("Completa fecha y tipo de reunión."); return; }
+
+  // ENVÍO AUTOMÁTICO A GOOGLE SHEETS
+  fetch("https://script.google.com/macros/s/AKfycbxn2DV-FWp8rP6nII7QQhwemR1DHhh9ZR5jk1CjPkPOrluZ42mEYEd-Geb3GUj-rHohdQ/exec", {
+    method: "POST",
+    body: JSON.stringify(form)
+  });
+
+  if(editandoId){
+    registros=registros.map(r=>r.id===editandoId?{...form,id:editandoId,updatedAt:new Date().toISOString()}:r);
+  }else{
+    registros.unshift({...form,id:Date.now(),createdAt:new Date().toISOString()});
+  }
+  saveLocal();
+  showView("inicio");
+}
+function eliminarRegistro(id){
+  if(!confirm("¿Eliminar este registro?"))return;
+  registros=registros.filter(r=>r.id!==id);
+  saveLocal();
+  renderLista();
+}
+function registrosFiltrados(){
+  const q=document.getElementById("busqueda").value.toLowerCase();
+  const ft=document.getElementById("filtroTipo").value;
+  const fe=document.getElementById("filtroEstado").value;
+  return registros.filter(r=>{
+    const txt=[r.tipo,r.lugar,r.acuerdos,r.desacuerdos,r.observaciones,r.representantesEmpresa.join(" "),r.temas.map(t=>t.titulo+" "+t.descripcion).join(" ")].join(" ").toLowerCase();
+    return (!q||txt.includes(q)) && (!ft||r.tipo===ft) && (!fe||r.temas.some(t=>t.estado===fe));
+  }).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+}
+function renderLista(){
+  const lista=document.getElementById("lista");
+  const data=registrosFiltrados();
+  if(!registros.length){
+    lista.innerHTML=`<div class="notice"><p>Tu cuaderno está vacío.</p><button class="primary" onclick="nuevoRegistro()">Crear primera entrada</button></div>`;
+    return;
+  }
+  if(!data.length){ lista.innerHTML=`<div class="notice">Sin resultados para los filtros aplicados.</div>`; return; }
+  lista.innerHTML=data.map(r=>`
+    <article class="card listitem" style="border-left-color:${colorTipo(r.tipo)}" onclick="toggleDetalle(${r.id})">
+      <div class="listtop">
+        <div>
+          <strong style="color:var(--gold)">${formatFecha(r.fecha)}</strong>
+          ${badge(r.tipo,colorTipo(r.tipo))}
+          ${r.dirigentesPresentes.length?`<span class="muted">${esc(r.dirigentesPresentes.join(", "))}</span>`:""}
+        </div>
+        <div class="no-print">
+          <button class="small" onclick="event.stopPropagation();editarRegistro(${r.id})">Editar</button>
+          <button class="small danger" onclick="event.stopPropagation();eliminarRegistro(${r.id})">Eliminar</button>
+        </div>
+      </div>
+      ${r.lugar?`<p class="muted">📍 ${esc(r.lugar)}</p>`:""}
+      ${r.representantesEmpresa.length?`<p style="color:var(--blue);font-size:13px">Empresa: ${esc(r.representantesEmpresa.join(", "))}</p>`:""}
+      <div>${r.temas.filter(t=>t.titulo).map(t=>badge(t.titulo,colorEstado(t.estado))).join("")}</div>
+      <div id="detalle-${r.id}" class="${detalleAbierto===r.id?"":"hidden"}" style="border-top:1px solid #c8a96e22;margin-top:12px;padding-top:12px">
+        ${r.temas.map(t=>`<div style="margin-bottom:10px"><strong style="color:var(--gold)">${esc(t.titulo||"Tema sin título")}</strong> ${badge(t.estado,colorEstado(t.estado))}${t.descripcion?`<p>${esc(t.descripcion).replace(/\n/g,"<br>")}</p>`:""}${t.participantes?`<p class="muted">Participantes: ${esc(t.participantes)}</p>`:""}</div>`).join("")}
+        ${r.acuerdos?`<p><strong>Acuerdos:</strong> ${esc(r.acuerdos)}</p>`:""}
+        ${r.desacuerdos?`<p><strong>Desacuerdos:</strong> ${esc(r.desacuerdos)}</p>`:""}
+        ${r.pendientesAbogado?`<p><strong>Pendiente abogado:</strong> ${esc(r.pendientesAbogado)}</p>`:""}
+        ${r.pendientesInspeccion?`<p><strong>Pendiente inspección:</strong> ${esc(r.pendientesInspeccion)}</p>`:""}
+        ${r.observaciones?`<p><strong>Observaciones:</strong> ${esc(r.observaciones)}</p>`:""}
+      </div>
+    </article>`).join("");
+}
+function toggleDetalle(id){ detalleAbierto=detalleAbierto===id?null:id; renderLista(); }
+function renderStats(){
+  const porTipo={},porEstado={},porDir={};
+  registros.forEach(r=>{porTipo[r.tipo]=(porTipo[r.tipo]||0)+1; r.temas.forEach(t=>porEstado[t.estado]=(porEstado[t.estado]||0)+1); r.dirigentesPresentes.forEach(d=>porDir[d]=(porDir[d]||0)+1);});
+  const pend=(porEstado["Pendiente Abogado"]||0)+(porEstado["Pendiente Inspección"]||0);
+  document.getElementById("statsBox").innerHTML=`
+    <div class="stats">
+      ${stat("Total Registros",registros.length,"#c8a96e")}
+      ${stat("Tipos Distintos",Object.keys(porTipo).length,"#7b9fd4")}
+      ${stat("Pendientes",pend,"#e05c5c")}
+      ${stat("Acuerdos",porEstado["Acuerdo"]||0,"#4caf7d")}
+    </div>
+    <div class="row2" style="margin-top:14px">
+      <div class="card"><h3>Reuniones por tipo</h3>${Object.entries(porTipo).sort((a,b)=>b[1]-a[1]).map(([k,v])=>bar(k,v,registros.length,colorTipo(k))).join("")||'<p class="muted">Sin datos.</p>'}</div>
+      <div class="card"><h3>Estados de temas</h3>${Object.entries(porEstado).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<p>${badge(k,colorEstado(k))} <strong>${v}</strong></p>`).join("")||'<p class="muted">Sin datos.</p>'}<h3>Participación dirigentes</h3>${DIRIGENTES.map(d=>`<p>${d}: <strong>${porDir[d]||0}</strong> reuniones</p>`).join("")}</div>
+    </div>`;
+}
+function stat(lbl,num,col){return `<div class="card stat" style="border-top-color:${col}"><div class="statnum" style="color:${col}">${num}</div><div class="muted">${lbl}</div></div>`}
+function bar(lbl,num,total,col){return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${esc(lbl)}</span><strong>${num}</strong></div><div class="barbg"><div class="bar" style="background:${col};width:${total?Math.round(num/total*100):0}%"></div></div></div>`}
+
+function downloadFile(filename,content,type){
+  const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement("a");
+  a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+function exportarCSV(){
+  const data=registrosFiltrados();
+  if(!data.length){alert("No hay registros para exportar.");return;}
+  const filas=[["Fecha","Tipo","Lugar","Dirigentes","Representantes Empresa","Temas","Acuerdos","Desacuerdos","Pendiente Abogado","Pendiente Inspección","Observaciones"],...data.map(r=>[formatFecha(r.fecha),r.tipo,r.lugar,r.dirigentesPresentes.join("; "),r.representantesEmpresa.join("; "),r.temas.map(t=>`${t.titulo}: ${t.descripcion} [${t.estado}]`).join(" | "),r.acuerdos,r.desacuerdos,r.pendientesAbogado,r.pendientesInspeccion,r.observaciones])];
+  const csv=filas.map(f=>f.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  downloadFile(`cuaderno_sindical_${new Date().toISOString().slice(0,10)}.csv`,"\uFEFF"+csv,"text/csv;charset=utf-8;");
+}
+function exportarJSON(){
+  downloadFile(`respaldo_cuaderno_sindical_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({version:1,fechaRespaldo:new Date().toISOString(),registros},null,2),"application/json;charset=utf-8;");
+}
+function importarJSON(e){
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result); const arr=Array.isArray(data)?data:data.registros;
+      if(!Array.isArray(arr)) throw new Error();
+      if(!confirm("Esto reemplazará los registros actuales por el respaldo importado. ¿Continuar?"))return;
+      registros=arr; saveLocal(); renderLista(); alert("Respaldo importado correctamente.");
+    }catch{alert("Archivo de respaldo inválido.");}
+  };
+  reader.readAsText(file); e.target.value="";
+}
+init();
+</script>
+</body>
+</html>
